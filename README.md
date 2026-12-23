@@ -711,12 +711,28 @@ git config --list
 ```
 - 화면 하단에 `:` 또는 `(END)`가 표시되며 입력이 멈춘 것처럼 보이면 키보드 `q`를 눌러 종료
 
-# 2. 실습 준비
+### 1.3.6 IntelliJ에서 터미널 사용
+- IntelliJ 좌측 하단 도구 모음에서 터미널 아이콘(`>_`) 클릭 (단축키: Windows `Alt` + `F12` / macOS `Option` + `F12`)
 
-## 2.1 Git으로 실습 폴더 관리
-- [2) java 실습 폴더 생성](#2-java-실습-폴더-생성)에서 생성한 `01-java-본인이니셜` 폴더를 Git으로 관리
+  <img src="docs/images/intellij/terminal-01.png" width="48" alt="IntelliJ 터미널 아이콘">
 
-### 2.1.1 실습 폴더로 이동 및 현재 위치 확인
+- macOS
+  - 터미널 탭 오른쪽의 `+` 버튼 클릭하여 새 터미널 열기 (기본 셸인 `zsh`로 실행됨)
+
+  <img src="docs/images/intellij/terminal-02.png" width="436" alt="IntelliJ 터미널 셸 선택">
+
+- Windows
+  - 터미널 탭 오른쪽의 아래 화살표(`⌄`) 클릭 > `Git Bash` 선택 (Linux/macOS와 동일한 명령어 사용 가능)
+  - 기본 터미널 고정 설정 (매번 `Git Bash`를 선택하지 않도록 설정)
+    - 터미널 탭 오른쪽의 아래 화살표(`⌄`) > `Settings` 클릭 (`Settings` > `Tools` > `Terminal` 화면이 바로 열림)
+    - `Shell path` 항목 우측의 드롭다운에서 `Git Bash`(또는 `C:\Program Files\Git\bin\bash.exe`) 선택 후 `OK`
+    - 이후 새 터미널 탭(`+`)을 열면 항상 `Git Bash`로 실행됨
+
+
+### 1.3.7 Git으로 실습 폴더 관리
+- 자바 실습 폴더를 Git으로 관리하고 앞으로 만들게 될 실습 코드를 GitHub에 보관하기 위한 설정
+
+#### 1) 실습 폴더로 이동 및 현재 위치 확인
 - 반드시 `workspace` 폴더가 아니라 상위 폴더(`01-java-본인이니셜`)에서 `git init`을 실행해야 함
 ```bash
 # Windows (Git Bash)
@@ -728,7 +744,7 @@ cd ~/bejv29/01-java-본인이니셜
 pwd
 ```
 
-### 2.1.2 `.gitignore` 파일 생성
+#### 2) `.gitignore` 파일 생성
 - IntelliJ 설정 파일이나 컴파일 결과물(`.class`) 등 GitHub에 올리지 않을 파일을 지정
 - IntelliJ의 Project 트리에서 `01-java-본인이니셜` 폴더 우클릭 > `New` > `File` > 파일명 `.gitignore` 입력 후 아래 내용 저장
 ```gitignore
@@ -744,14 +760,14 @@ out/
 .DS_Store
 ```
 
-### 2.1.3 Git 저장소 초기화 (git bash에서 최초 한 번만)
+#### 3) Git 저장소 초기화 (git bash에서 최초 한 번만)
 - 해당 폴더를 Git이 관리하는 공간으로 선언
 - 실행 시 폴더 내에 숨겨진 `.git` 디렉토리가 생성되며, 이때부터 Git이 파일 변경 사항을 추적함
 ```bash
 git init
 ```
 
-### 2.1.4 파일을 스테이징 영역(Staging Area)에 추가
+#### 4) 파일을 스테이징 영역(Staging Area)에 추가
 - 새로운 파일 추적(Track): Git이 아직 관리하지 않는 새 파일(Untracked)을 관리 대상에 포함
 - 수정 사항 기록: 이미 관리 중인 파일(Tracked)에서 발생한 변경 내용을 Staging Area(준비 영역)에 반영
 ```bash
@@ -762,13 +778,13 @@ git init
 git add .
 ```
 
-### 2.1.5 커밋 예정 파일 확인 (선택 사항)
+#### 5) 커밋 예정 파일 확인 (선택 사항)
 ```bash
 git status
 ```
 - `.idea/`, `*.class` 파일이 목록에 올라오지 않았는지 확인
 
-### 2.1.6 최종 커밋 생성
+#### 6) 최종 커밋 생성
 - 스테이징 영역에 올라온 파일들을 하나의 버전으로 기록
 - 커밋 메시지(작업 내역 설명)를 직접 입력할 경우
   ```bash
@@ -779,43 +795,43 @@ git status
   git commit
   ```
 
-### 2.1.7 원격 레포지토리(저장소)에 변경사항 업로드
-#### 1) GitHub 레포지토리 생성
-- GitHub 접속: <https://github.com/>
-- 로그인
-- 우측 상단 사용자 아이콘 클릭 > `Repositories` 선택
-- `New` 클릭
-  - Repository name: `01-java-본인이니셜` ([2) java 실습 폴더 생성](#2-java-실습-폴더-생성)에서 생성한 폴더명과 동일하게 권장)
-  - Description: `멋쟁이사자처럼 백엔드 부트캠프 29기 Java 저장소`
-  - `Create repository` 클릭
-- 레포지토리 주소 복사
-  - 생성된 레포지토리 화면에서 `<> Code` 클릭 > HTTPS 주소 복사 (`https://github.com/본인아이디/01-java-본인이니셜.git`)
+#### 7) 원격 레포지토리(저장소)에 변경사항 업로드
+- GitHub 레포지토리 생성
+  - GitHub 접속: <https://github.com/>
+  - 로그인
+  - 우측 상단 사용자 아이콘 클릭 > `Repositories` 선택
+  - `New` 클릭
+    - Repository name: `01-java-본인이니셜` ([2) java 실습 폴더 생성](#2-java-실습-폴더-생성)에서 생성한 폴더명과 동일하게 권장)
+    - Description: `멋쟁이사자처럼 백엔드 부트캠프 29기 Java 저장소`
+    - `Create repository` 클릭
+  - 레포지토리 주소 복사
+    - 생성된 레포지토리 화면에서 `<> Code` 클릭 > HTTPS 주소 복사 (`https://github.com/본인아이디/01-java-본인이니셜.git`)
 
-#### 2) 원격 레포지토리 주소 등록 (최초 한 번만)
-```bash
-git remote add origin 레포지토리주소
-# 등록 확인
-git remote -v
-```
-
-#### 3) 원격 레포지토리에 변경사항 업로드
-- 최초로 push할 경우
+- 원격 레포지토리 주소 등록 (최초 한 번만)
   ```bash
-  # -u: 로컬의 main 브랜치와 원격 저장소(origin)의 main 브랜치를 연결
-  # origin: 위에서 등록한 원격 레포지토리 별칭
-  # main: 브랜치명
-  git push -u origin main
-  ```
-  - GitHub 로그인 창이 뜨면 `Sign in with your browser` 클릭해서 브라우저로 로그인
-
-    <img src="docs/images/git/18.png" width="315">
-
-- 이후에 push할 경우
-  ```bash
-  git push
+  git remote add origin 레포지토리주소
+  # 등록 확인
+  git remote -v
   ```
 
-### 2.1.8 첫 번째 push 이후 코드 변경사항 업로드 명령어
+- 원격 레포지토리에 변경사항 업로드
+  - 최초로 push할 경우
+    ```bash
+    # -u: 로컬의 main 브랜치와 원격 저장소(origin)의 main 브랜치를 연결
+    # origin: 위에서 등록한 원격 레포지토리 별칭
+    # main: 브랜치명
+    git push -u origin main
+    ```
+    - GitHub 로그인 창이 뜨면 `Sign in with your browser` 클릭해서 브라우저로 로그인
+
+      <img src="docs/images/git/18.png" width="315">
+
+  - 이후에 push할 경우
+    ```bash
+    git push
+    ```
+
+#### 8) 첫 번째 push 이후 코드 변경사항 업로드 명령어
 ```bash
 # 현재 폴더의 모든 파일을 스테이징 영역(Staging Area)에 추가
 git add .
@@ -825,7 +841,8 @@ git commit -m "커밋 메시지 입력"
 git push
 ```
 
-## 2.2 원격 레포지토리 복사
+### 1.3.8 원격 레포지토리 복사
+- 수업 중 강사가 작성·업로드한 예제 코드와 실습 자료를 본인 PC로 내려받아 참고하고, 이후 추가·수정되는 코드를 `git pull`로 간편하게 받기 위한 설정
 - 강사의 Java 실습 GitHub 주소: <https://github.com/bejv-29/01-java-yong>
 - 강사의 Java 실습 GitHub 레포지토리 주소: <https://github.com/bejv-29/01-java-yong.git>
 
@@ -845,6 +862,120 @@ git push
   # 복사한 01-java-yong 폴더로 이동 후 실행
   cd 01-java-yong
   git pull
+  ```
+
+## 1.4 MySQL Community Server 설치
+
+### 1.4.1 다운로드
+- 다운로드 페이지: <https://dev.mysql.com/downloads/mysql/>
+- `General Availability (GA) Releases` 탭에서 아래 순서로 설치 파일 다운로드
+  - ① `Select Version`: `9.7.4.1 LTS` 선택 (장기 지원 LTS 버전)
+  - ② `Select Operating System`: 본인 운영체제 선택
+  - ③ 운영체제별 항목 옆 `Download` 클릭
+  - Windows: `Microsoft Windows` → `Windows (x86, 64-bit), MSI Installer` (`mysql-9.7.4.1-winx64.msi`)
+
+    <img src="docs/images/mysql/download-01.png" width="624" alt="MySQL Windows 9.7.4.1 LTS 다운로드">
+
+  - macOS: `macOS` → `macOS 15 (ARM, 64-bit), DMG Archive` (`mysql-9.7.4.1-macos15-arm64.dmg`)
+
+    <img src="docs/images/mysql/download-02.png" width="624" alt="MySQL macOS 9.7.4.1 LTS 다운로드">
+
+- 로그인 안내 화면이 나타나면 하단의 `No thanks, just start my download.` 클릭
+
+  <img src="docs/images/mysql/download-03.png" width="583" alt="MySQL 로그인 건너뛰기">
+
+### 1.4.2 설치 및 설정
+#### 1) 설치 진행
+- 기본 설정 상태로 `Next` 클릭 후 `Choose Setup Type` 화면에서 `Typical` 선택
+
+#### 2) MySQL Configurator 설정
+- 설치 완료 후 실행되는 `MySQL Configurator` 설정 화면에서 기본 설정 상태로 `Next` 클릭
+- `Accounts and Roles` 화면에서 DB `root` 계정이 사용할 패스워드 입력 후 계속 `Next` 클릭
+- `Apply Configuration` 화면에서 `Execute` 클릭하여 설정 완료
+- `Next`, `Finish` 클릭하여 완료
+
+### 1.4.3 CLI 클라이언트 접속 확인
+- 터미널 또는 명령 프롬프트(CMD)에서 데이터베이스에 직접 접속하여 정상 동작 여부 확인 (Windows에서는 설치 시 함께 제공되는 `MySQL Command Line Client` 프로그램 실행 가능)
+- MySQL 설치 폴더로 이동
+  ```bash
+  # Windows - Git Bash
+  cd "/c/Program Files/MySQL/MySQL Server 9.7/bin"
+  # macOS - Terminal
+  cd /usr/local/mysql/bin
+  ```
+- 접속 명령어 입력 후 설치 시 지정한 `root` 패스워드 입력
+  ```bash
+  # Windows Git Bash (현재 폴더의 실행 파일은 ./ 필요)
+  ./mysql -u root -p
+  ```
+- `mysql>` 프롬프트가 나타나면 아래 쿼리로 확인 후 종료
+  ```sql
+  -- 현재 데이터베이스 목록 조회 (세미콜론 필수)
+  SHOW DATABASES;
+
+  -- 출력 결과
+  +--------------------+
+  | Database           |
+  +--------------------+
+  | information_schema |
+  | mysql              |
+  | performance_schema |
+  | sys                |
+  +--------------------+
+  4 rows in set (0.537 sec)
+
+  -- 클라이언트 접속 종료
+  exit;
+  ```
+
+## 1.5 Docker Desktop 설치
+
+### 1.5.1 Windows 환경
+#### 1) Docker Desktop 설치 파일 다운로드 및 실행
+- [Docker 공식 Windows 설치 문서](https://docs.docker.com/desktop/setup/install/windows-install/)에서 `① Docker Desktop for Windows - x86_64` 버튼 클릭하여 설치 파일 다운로드
+  - ARM 기반 Windows 노트북은 `Docker Desktop for Windows - Arm (Early Access)` 선택
+
+<img src="docs/images/docker/download-win.png" width="640" alt="Docker Desktop Windows 다운로드">
+
+- 설치 마법사의 Configuration 화면에서 `Use WSL 2 instead of Hyper-V` 옵션(기본 선택)을 유지한 채 진행하면 WSL 2 백엔드가 함께 활성화됨
+- 설치 모드는 별도 제약이 없다면 기본값(`Per-user`, 관리자 권한 불필요) 사용 권장
+
+#### 2) WSL 2 수동 설치/업데이트 (오류 발생 시에만 진행)
+- 최신 Windows 10/11에서는 Docker Desktop 설치 시 WSL 2가 자동으로 활성화되므로 굳이 미리 설치하지 않아도 됨
+- 설치 후 실행 시 `WSL 2 installation is incomplete` 또는 `WSL needs updating` 오류가 발생할 경우에만 PowerShell(관리자 권한)에서 아래 명령 실행 후 재부팅
+  ```powershell
+  wsl --install
+  # 또는 이미 설치되어 있는 경우 업데이트
+  wsl --update
+  ```
+
+#### 3) 시스템 재부팅 및 구동 확인
+- 시스템 재부팅 후 Docker Desktop을 실행하여 하단 상태 표시줄에 `Engine running` 등 정상 작동 상태 확인
+- 터미널에서 정상 설치 여부 확인
+  ```bash
+  docker --version
+  ```
+
+### 1.5.2 macOS 환경
+#### 1) 아키텍처별 설치 파일 선택 및 다운로드
+- [Docker 공식 macOS 설치 문서](https://docs.docker.com/desktop/setup/install/mac-install/)에서 칩셋 아키텍처에 맞는 설치 파일 다운로드
+- Apple Silicon (M1/M2/M3/M4) 칩셋 환경은 `① Docker Desktop for Mac with Apple silicon` 선택하여 다운로드
+- Intel 칩셋 환경은 `② Docker Desktop for Mac with Intel chip` 선택하여 다운로드
+
+<img src="docs/images/docker/download-mac.png" width="640" alt="Docker Desktop macOS 다운로드">
+
+#### 2) 애플리케이션 설치 및 등록
+- 다운로드된 `.dmg` 파일을 실행하여 `Docker.app` 아이콘을 `Applications` (응용 프로그램) 폴더로 드래그 앤 드롭
+
+#### 3) 가상화 엔진 및 리소스 할당 설정
+- Docker Desktop 실행 후 `Settings` > `General` 메뉴에서 `Use Virtualization framework` 옵션 선택
+- `Resources` 메뉴에서 CPU 및 Memory 할당량을 환경에 맞추어 설정
+
+#### 4) 시스템 구동 및 정상 작동 확인
+- macOS 상단 메뉴 바에서 Docker 데몬 아이콘이 정상 상태로 활성화되었는지 확인
+- 터미널에서 정상 설치 여부 확인
+  ```bash
+  docker --version
   ```
 
 # 참고 사이트

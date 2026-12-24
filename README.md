@@ -938,7 +938,8 @@ git push
 <img src="docs/images/docker/download-win.png" width="640" alt="Docker Desktop Windows 다운로드">
 
 - 설치 마법사의 Configuration 화면에서 `Use WSL 2 instead of Hyper-V` 옵션(기본 선택)을 유지한 채 진행하면 WSL 2 백엔드가 함께 활성화됨
-- 설치 모드는 별도 제약이 없다면 기본값(`Per-user`, 관리자 권한 불필요) 사용 권장
+- 설치 모드는 `All-users`(모든 사용자 설치, 관리자 권한 필요) 선택 권장
+  - `Virtual Machine Platform` 기능이 꺼져 있는 PC에서 `Per-user`로 설치하면 해당 기능을 자동으로 켜지 못해 설치가 실패함
 
 #### 2) WSL 2 수동 설치/업데이트 (오류 발생 시에만 진행)
 - 최신 Windows 10/11에서는 Docker Desktop 설치 시 WSL 2가 자동으로 활성화되므로 굳이 미리 설치하지 않아도 됨

@@ -979,6 +979,69 @@ git push
   docker --version
   ```
 
+### 1.5.3 Docker Compose 구동 테스트
+- 프로젝트 루트 폴더(`01-java-이니셜`)에 아래 내용으로 `docker-compose.yml` 파일 작성
+  ```yaml
+  networks:
+    memtest-net:
+      driver: bridge
+
+  volumes:
+    memtest-db-data:
+
+  services:
+    board-db:
+      image: mysql:9.7
+      container_name: memtest-db
+      expose:
+        - "3306"
+      networks:
+        - memtest-net
+      environment:
+        MYSQL_DATABASE: board_db
+        MYSQL_USER: board-app
+        MYSQL_PASSWORD: Board123!
+        MYSQL_ROOT_PASSWORD: rootpass
+      volumes:
+        - memtest-db-data:/var/lib/mysql
+      healthcheck:
+        test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --protocol=TCP -u $$MYSQL_USER -p$$MYSQL_PASSWORD || exit 1"]
+        interval: 5s
+        timeout: 5s
+        retries: 10
+        start_period: 20s
+
+    board-app:
+      image: kilyong/spring-board:1.0
+      platform: linux/amd64
+      container_name: memtest-app
+      ports:
+        - "18080:8080"
+      networks:
+        - memtest-net
+      depends_on:
+        board-db:
+          condition: service_healthy
+      environment:
+        SPRING_DATASOURCE_URL: jdbc:mysql://board-db:3306/board_db?useSSL=false&allowPublicKeyRetrieval=true
+        SPRING_DATASOURCE_USERNAME: board-app
+        SPRING_DATASOURCE_PASSWORD: Board123!
+        SPRING_SQL_INIT_MODE: always
+  ```
+- `docker-compose.yml` 파일이 있는 폴더에서 실행 및 상태 확인
+  ```bash
+  # 컨테이너 실행
+  docker compose up -d
+  ```
+- 브라우저에서 `http://localhost:18080` 접속하여 정상 동작 확인
+- 테스트 종료 후 컨테이너와 볼륨 정리
+  ```bash
+  docker compose down -v
+  ```
+- 자주 발생하는 오류
+  - `failed to connect to the docker API ...`: Docker Desktop 미실행 상태이므로 실행 후 하단 `Engine running` 대기
+  - `no configuration file provided: not found`: `docker-compose.yml`이 있는 폴더로 이동 후 실행
+
 # 참고 사이트
 ## 자바 학습
 - 위키 독스 점프 투 자바: <https://wikidocs.net/book/31>

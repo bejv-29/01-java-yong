@@ -5,7 +5,6 @@
 ### 2. 자바 객체지향 프로그래밍
 ### 3. 자바 프로그래밍 심화
 
-
 # 수업 진도
 <details>
 <summary>펼치기</summary>
@@ -1032,6 +1031,10 @@ git push
   ```bash
   # 컨테이너 실행
   docker compose up -d
+
+  # 실행 상태 및 메모리 사용량 확인
+  docker ps
+  docker stats --no-stream
   ```
 - 브라우저에서 `http://localhost:18080` 접속하여 정상 동작 확인
 - 테스트 종료 후 컨테이너와 볼륨 정리
@@ -1040,7 +1043,7 @@ git push
   ```
 - 자주 발생하는 오류
   - `failed to connect to the docker API ...`: Docker Desktop 미실행 상태이므로 실행 후 하단 `Engine running` 대기
-  - `no configuration file provided: not found`: `docker-compose.yml`이 있는 폴더로 이동 후 실행
+  - `no configuration file provided: not found`: `docker-compose.yml`이 있는 폴더로 이동 후 실행(확장자 `.txt` 주의)
 
 # 참고 사이트
 ## 자바 학습

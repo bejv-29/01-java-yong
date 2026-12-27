@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="자바 기본 자료형 형변환 흐름: byte에서 short, int, long, float, double 순으로 자동 형변환">
+  <rect x="0" y="0" width="760" height="220" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+
+  <!-- 제목 -->
+  <text x="380" y="34" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="700" fill="#111827">기본 자료형 형변환 흐름</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#db2777"/>
+    </marker>
+    <marker id="arrow-left" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto">
+      <path d="M7,0 L0,3.5 L7,7 Z" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <!-- 상단 방향 안내: 자동 형변환 -->
+  <text x="380" y="60" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="700" fill="#be185d">자동 형변환 (묵시적 · 표현 범위가 넓은 쪽으로 변환 →)</text>
+
+  <!-- 1. byte (1B) -->
+  <rect x="30" y="76" width="96" height="58" rx="8" fill="#fdf2f8" stroke="#f472b6" stroke-width="1.8"/>
+  <text x="78" y="102" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="700" fill="#831843">byte</text>
+  <text x="78" y="121" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11" fill="#6b7280">(1B)</text>
+
+  <line x1="126" y1="105" x2="147" y2="105" stroke="#db2777" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2. short (2B) -->
+  <rect x="151" y="76" width="96" height="58" rx="8" fill="#fdf2f8" stroke="#f472b6" stroke-width="1.8"/>
+  <text x="199" y="102" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="700" fill="#831843">short</text>
+  <text x="199" y="121" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11" fill="#6b7280">(2B)</text>
+
+  <line x1="247" y1="105" x2="268" y2="105" stroke="#db2777" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3. int (4B) -->
+  <rect x="272" y="76" width="96" height="58" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="320" y="102" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="700" fill="#be185d">int</text>
+  <text x="320" y="121" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11" fill="#6b7280">(4B)</text>
+
+  <line x1="368" y1="105" x2="389" y2="105" stroke="#db2777" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4. long (8B) -->
+  <rect x="393" y="76" width="96" height="58" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="441" y="102" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="700" fill="#be185d">long</text>
+  <text x="441" y="121" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11" fill="#6b7280">(8B)</text>
+
+  <line x1="489" y1="105" x2="510" y2="105" stroke="#db2777" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 5. float (4B) -->
+  <rect x="514" y="76" width="96" height="58" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <text x="562" y="102" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="700" fill="#be185d">float</text>
+  <text x="562" y="121" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11" fill="#6b7280">(4B)</text>
+
+  <line x1="610" y1="105" x2="631" y2="105" stroke="#db2777" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 6. double (8B) -->
+  <rect x="635" y="76" width="96" height="58" rx="8" fill="#fce7f3" stroke="#831843" stroke-width="2"/>
+  <text x="683" y="102" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13.5" font-weight="700" fill="#831843">double</text>
+  <text x="683" y="121" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11" fill="#6b7280">(8B)</text>
+
+  <!-- 정수형 / 실수형 구분 선 -->
+  <line x1="30" y1="146" x2="489" y2="146" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="260" y="160" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#6b7280">정수형</text>
+
+  <line x1="514" y1="146" x2="731" y2="146" stroke="#be185d" stroke-width="1.5"/>
+  <text x="622" y="160" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" fill="#6b7280">실수형 (표현 범위 더 넓음)</text>
+
+  <!-- 하단 역방향: 강제 형변환 -->
+  <line x1="34" y1="184" x2="728" y2="184" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5,3" marker-start="url(#arrow-left)"/>
+  <text x="380" y="203" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11" fill="#4b5563">강제 형변환 (명시적 · (타입) 지정 · 데이터 손실 위험)</text>
+</svg>

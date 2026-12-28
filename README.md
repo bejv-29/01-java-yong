@@ -245,7 +245,9 @@
 - 본인의 OS(Windows / macOS)와 CPU 아키텍처에 맞는 버전 다운로드 후 기본 옵션으로 설치
 - 설치 중 오류가 발생하거나 명령어가 인식되지 않으면 터미널을 완전히 닫고 다시 실행한 뒤 재확인
 
-## 1.1 JDK 25 (Eclipse Temurin) 설치
+<details>
+<summary><h2>1.1 JDK 25 (Eclipse Temurin) 설치</h2></summary>
+
 ### 1.1.1 다운로드
 - 다운로드 페이지: <https://adoptium.net/temurin/releases>
 - 상단 버전 선택에서 `① JDK 25 - LTS` 선택 확인
@@ -428,7 +430,10 @@ java HelloWorld
 Hello World!!!
 ```
 
-## 1.2 IntelliJ IDEA 설치
+</details>
+
+<details>
+<summary><h2>1.2 IntelliJ IDEA 설치</h2></summary>
 
 ### 1.2.1 다운로드
 - 다운로드 페이지: <https://www.jetbrains.com/idea/download>
@@ -530,7 +535,10 @@ New Hello World!!!
 - 기존 `1. Build` 항목은 `x` 버튼으로 삭제한 뒤 > `OK`
 - 한 번 더 `OK` 클릭
 
-## 1.3 Git 설치
+</details>
+
+<details>
+<summary><h2>1.3 Git 설치</h2></summary>
 
 ### 1.3.1 다운로드 및 설치
 - 다운로드 페이지: <https://git-scm.com/install> (`https://git-scm.com/downloads` 접속 시 자동 이동)
@@ -863,7 +871,10 @@ git push
   git pull
   ```
 
-## 1.4 MySQL Community Server 설치
+</details>
+
+<details>
+<summary><h2>1.4 MySQL Community Server 설치</h2></summary>
 
 ### 1.4.1 다운로드
 - 다운로드 페이지: <https://dev.mysql.com/downloads/mysql/>
@@ -927,7 +938,10 @@ git push
   exit;
   ```
 
-## 1.5 Docker Desktop 설치
+</details>
+
+<details>
+<summary><h2>1.5 Docker Desktop 설치</h2></summary>
 
 ### 1.5.1 Windows 환경
 #### 1) Docker Desktop 설치 파일 다운로드 및 실행
@@ -1044,6 +1058,8 @@ git push
 - 자주 발생하는 오류
   - `failed to connect to the docker API ...`: Docker Desktop 미실행 상태이므로 실행 후 하단 `Engine running` 대기
   - `no configuration file provided: not found`: `docker-compose.yml`이 있는 폴더로 이동 후 실행(확장자 `.txt` 주의)
+
+</details>
 
 # 참고 사이트
 ## 자바 학습

@@ -5,7 +5,6 @@
 ### 2. 자바 객체지향 프로그래밍
 ### 3. 자바 프로그래밍 심화
 
-
 # 수업 진도
 <details>
 <summary>펼치기</summary>
@@ -246,7 +245,9 @@
 - 본인의 OS(Windows / macOS)와 CPU 아키텍처에 맞는 버전 다운로드 후 기본 옵션으로 설치
 - 설치 중 오류가 발생하거나 명령어가 인식되지 않으면 터미널을 완전히 닫고 다시 실행한 뒤 재확인
 
-## 1.1 JDK 25 (Eclipse Temurin) 설치
+<details>
+<summary><h2>1.1 JDK 25 (Eclipse Temurin) 설치</h2></summary>
+
 ### 1.1.1 다운로드
 - 다운로드 페이지: <https://adoptium.net/temurin/releases>
 - 상단 버전 선택에서 `① JDK 25 - LTS` 선택 확인
@@ -429,7 +430,10 @@ java HelloWorld
 Hello World!!!
 ```
 
-## 1.2 IntelliJ IDEA 설치
+</details>
+
+<details>
+<summary><h2>1.2 IntelliJ IDEA 설치</h2></summary>
 
 ### 1.2.1 다운로드
 - 다운로드 페이지: <https://www.jetbrains.com/idea/download>
@@ -531,7 +535,10 @@ New Hello World!!!
 - 기존 `1. Build` 항목은 `x` 버튼으로 삭제한 뒤 > `OK`
 - 한 번 더 `OK` 클릭
 
-## 1.3 Git 설치
+</details>
+
+<details>
+<summary><h2>1.3 Git 설치</h2></summary>
 
 ### 1.3.1 다운로드 및 설치
 - 다운로드 페이지: <https://git-scm.com/install> (`https://git-scm.com/downloads` 접속 시 자동 이동)
@@ -864,7 +871,10 @@ git push
   git pull
   ```
 
-## 1.4 MySQL Community Server 설치
+</details>
+
+<details>
+<summary><h2>1.4 MySQL Community Server 설치</h2></summary>
 
 ### 1.4.1 다운로드
 - 다운로드 페이지: <https://dev.mysql.com/downloads/mysql/>
@@ -928,7 +938,10 @@ git push
   exit;
   ```
 
-## 1.5 Docker Desktop 설치
+</details>
+
+<details>
+<summary><h2>1.5 Docker Desktop 설치</h2></summary>
 
 ### 1.5.1 Windows 환경
 #### 1) Docker Desktop 설치 파일 다운로드 및 실행
@@ -938,7 +951,8 @@ git push
 <img src="docs/images/docker/download-win.png" width="640" alt="Docker Desktop Windows 다운로드">
 
 - 설치 마법사의 Configuration 화면에서 `Use WSL 2 instead of Hyper-V` 옵션(기본 선택)을 유지한 채 진행하면 WSL 2 백엔드가 함께 활성화됨
-- 설치 모드는 별도 제약이 없다면 기본값(`Per-user`, 관리자 권한 불필요) 사용 권장
+- 설치 모드는 `All-users`(모든 사용자 설치, 관리자 권한 필요) 선택 권장
+  - `Virtual Machine Platform` 기능이 꺼져 있는 PC에서 `Per-user`로 설치하면 해당 기능을 자동으로 켜지 못해 설치가 실패함
 
 #### 2) WSL 2 수동 설치/업데이트 (오류 발생 시에만 진행)
 - 최신 Windows 10/11에서는 Docker Desktop 설치 시 WSL 2가 자동으로 활성화되므로 굳이 미리 설치하지 않아도 됨
@@ -977,6 +991,75 @@ git push
   ```bash
   docker --version
   ```
+
+### 1.5.3 Docker Compose 구동 테스트
+- 프로젝트 루트 폴더(`01-java-이니셜`)에 아래 내용으로 `docker-compose.yml` 파일 작성
+  ```yaml
+  networks:
+    memtest-net:
+      driver: bridge
+
+  volumes:
+    memtest-db-data:
+
+  services:
+    board-db:
+      image: mysql:9.7
+      container_name: memtest-db
+      expose:
+        - "3306"
+      networks:
+        - memtest-net
+      environment:
+        MYSQL_DATABASE: board_db
+        MYSQL_USER: board-app
+        MYSQL_PASSWORD: Board123!
+        MYSQL_ROOT_PASSWORD: rootpass
+      volumes:
+        - memtest-db-data:/var/lib/mysql
+      healthcheck:
+        test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --protocol=TCP -u $$MYSQL_USER -p$$MYSQL_PASSWORD || exit 1"]
+        interval: 5s
+        timeout: 5s
+        retries: 10
+        start_period: 20s
+
+    board-app:
+      image: kilyong/spring-board:1.0
+      platform: linux/amd64
+      container_name: memtest-app
+      ports:
+        - "18080:8080"
+      networks:
+        - memtest-net
+      depends_on:
+        board-db:
+          condition: service_healthy
+      environment:
+        SPRING_DATASOURCE_URL: jdbc:mysql://board-db:3306/board_db?useSSL=false&allowPublicKeyRetrieval=true
+        SPRING_DATASOURCE_USERNAME: board-app
+        SPRING_DATASOURCE_PASSWORD: Board123!
+        SPRING_SQL_INIT_MODE: always
+  ```
+- `docker-compose.yml` 파일이 있는 폴더에서 실행 및 상태 확인
+  ```bash
+  # 컨테이너 실행
+  docker compose up -d
+
+  # 실행 상태 및 메모리 사용량 확인
+  docker ps
+  docker stats --no-stream
+  ```
+- 브라우저에서 `http://localhost:18080` 접속하여 정상 동작 확인
+- 테스트 종료 후 컨테이너와 볼륨 정리
+  ```bash
+  docker compose down -v
+  ```
+- 자주 발생하는 오류
+  - `failed to connect to the docker API ...`: Docker Desktop 미실행 상태이므로 실행 후 하단 `Engine running` 대기
+  - `no configuration file provided: not found`: `docker-compose.yml`이 있는 폴더로 이동 후 실행(확장자 `.txt` 주의)
+
+</details>
 
 # 참고 사이트
 ## 자바 학습

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" role="img" aria-label="for 문 플로우차트">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#6b7280"/>
+    </marker>
+    <style>
+      text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="440" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="320" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">for 문 흐름도</text>
+
+  <!-- 시작 -->
+  <ellipse cx="260" cy="74" rx="56" ry="20" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="260" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#be185d">시작</text>
+  <line x1="260" y1="94" x2="260" y2="118" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 초기화 -->
+  <rect x="190" y="122" width="140" height="42" rx="4" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
+  <text x="260" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">초기화</text>
+  <line x1="260" y1="164" x2="260" y2="188" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 조건식 -->
+  <polygon points="260,190 340,230 260,270 180,230" fill="#fdf2f8" stroke="#be185d" stroke-width="2"/>
+  <text x="260" y="235" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">조건식</text>
+
+  <!-- true -> 실행 구문 -->
+  <line x1="260" y1="270" x2="260" y2="298" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="236" y="289" text-anchor="middle" font-size="12" font-weight="700" fill="#be185d">true</text>
+  <rect x="190" y="302" width="140" height="42" rx="4" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
+  <text x="260" y="328" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">실행 구문</text>
+
+  <!-- 실행 구문 -> 증감식 -->
+  <line x1="260" y1="344" x2="260" y2="368" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="190" y="372" width="140" height="42" rx="4" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
+  <text x="260" y="398" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">증감식</text>
+
+  <!-- 증감식 -> 조건식 루프 -->
+  <polyline points="190,393 116,393 116,230 176,230" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- false -> 반복문 종료 -->
+  <line x1="340" y1="230" x2="426" y2="230" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="382" y="221" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280">false</text>
+  <ellipse cx="496" cy="230" rx="66" ry="20" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="496" y="235" text-anchor="middle" font-size="13" font-weight="700" fill="#be185d">반복문 종료</text>
+</svg>

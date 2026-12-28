@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="if 문 플로우차트">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#6b7280"/>
+    </marker>
+    <style>
+      text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="640" height="340" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="320" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">if 문 흐름도</text>
+
+  <!-- 시작 (타원) -->
+  <ellipse cx="220" cy="78" rx="56" ry="20" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="220" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#be185d">시작</text>
+
+  <!-- 시작 -> 조건식 -->
+  <line x1="220" y1="98" x2="220" y2="128" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 조건식 (마름모) -->
+  <polygon points="220,130 300,170 220,210 140,170" fill="#fdf2f8" stroke="#be185d" stroke-width="2"/>
+  <text x="220" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">조건식</text>
+
+  <!-- true -> if 블록 -->
+  <line x1="300" y1="170" x2="386" y2="170" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="342" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#be185d">true</text>
+
+  <!-- if 블록 (사각형) -->
+  <rect x="390" y="146" width="150" height="48" rx="4" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
+  <text x="465" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">if 블록 실행</text>
+
+  <!-- false -> 다음 문장 -->
+  <line x1="220" y1="210" x2="220" y2="262" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="195" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280">false</text>
+
+  <!-- if 블록 -> 다음 문장 -->
+  <polyline points="465,194 465,286 286,286" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 다음 문장 (타원) -->
+  <ellipse cx="220" cy="286" rx="64" ry="20" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="220" y="291" text-anchor="middle" font-size="13" font-weight="700" fill="#be185d">다음 문장</text>
+</svg>

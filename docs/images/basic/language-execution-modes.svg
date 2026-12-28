@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 468" width="760" height="468" role="img" aria-label="컴파일러, 인터프리터, 하이브리드(Java) 언어의 실행 방식 단순 비교">
+  <rect x="0" y="0" width="760" height="468" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+
+  <!-- 제목 -->
+  <text x="380" y="34" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="16" font-weight="700" fill="#111827">언어 실행 방식 비교 (컴파일러 · 인터프리터 · 하이브리드)</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#6b7280"/>
+    </marker>
+
+    <!-- 1열용: 기계어 (폭 88, 본체 30 + 돌기 9 = 39) -->
+    <g id="bin-win">
+      <path d="M5,0 H83 Q88,0 88,5 V25 Q88,30 83,30 H55 V39 H33 V30 H5 Q0,30 0,25 V5 Q0,0 5,0 Z" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/>
+      <text x="44" y="19" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#831843">기계어</text>
+    </g>
+    <g id="bin-mac">
+      <path d="M5,0 H83 Q88,0 88,5 V25 Q88,30 83,30 H56 A12,9 0 0,1 32,30 H5 Q0,30 0,25 V5 Q0,0 5,0 Z" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/>
+      <text x="44" y="19" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#831843">기계어</text>
+    </g>
+
+    <!-- 2열용: 인터프리터 (폭 88, 본체 36 + 돌기 9 = 45) -->
+    <g id="interp-win">
+      <path d="M5,0 H83 Q88,0 88,5 V31 Q88,36 83,36 H55 V45 H33 V36 H5 Q0,36 0,31 V5 Q0,0 5,0 Z" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/>
+      <text x="44" y="23" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#be185d">인터프리터</text>
+    </g>
+    <g id="interp-mac">
+      <path d="M5,0 H83 Q88,0 88,5 V31 Q88,36 83,36 H56 A12,9 0 0,1 32,36 H5 Q0,36 0,31 V5 Q0,0 5,0 Z" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/>
+      <text x="44" y="23" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#be185d">인터프리터</text>
+    </g>
+
+    <!-- 3열용: JVM (윗면 사다리꼴 홈 9 + 본체 + 아랫면 플랫폼 돌기 9, 폭 88, 높이 51) -->
+    <g id="jvm-win">
+      <path d="M0,5 Q0,0 5,0 H29 L34,9 H54 L59,0 H83 Q88,0 88,5 V37 Q88,42 83,42 H55 V51 H33 V42 H5 Q0,42 0,37 Z" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/>
+      <text x="44" y="29" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#be185d">JVM</text>
+    </g>
+    <g id="jvm-mac">
+      <path d="M0,5 Q0,0 5,0 H29 L34,9 H54 L59,0 H83 Q88,0 88,5 V37 Q88,42 83,42 H56 A12,9 0 0,1 32,42 H5 Q0,42 0,37 Z" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/>
+      <text x="44" y="29" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#be185d">JVM</text>
+    </g>
+
+    <!-- 공통: 플랫폼 박스 (폭 88, 높이 46) -->
+    <g id="plat-win">
+      <path d="M0,5 Q0,0 5,0 H33 V9 H55 V0 H83 Q88,0 88,5 V41 Q88,46 83,46 H5 Q0,46 0,41 Z" fill="#ffffff" stroke="#831843" stroke-width="1.8"/>
+      <text x="44" y="29" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#111827">Win</text>
+    </g>
+    <g id="plat-mac">
+      <path d="M0,5 Q0,0 5,0 H32 A12,9 0 0,0 56,0 H83 Q88,0 88,5 V41 Q88,46 83,46 H5 Q0,46 0,41 Z" fill="#ffffff" stroke="#831843" stroke-width="1.8"/>
+      <text x="44" y="29" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#111827">Mac</text>
+    </g>
+  </defs>
+
+  <!-- ==================== 1열: 컴파일러 언어 ==================== -->
+  <rect x="24" y="54" width="224" height="372" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="136" y="79" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" font-weight="700" fill="#be185d">컴파일러 언어</text>
+
+  <rect x="56" y="96" width="160" height="34" rx="6" fill="#ffffff" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="136" y="118" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" fill="#831843">소스 코드</text>
+
+  <line x1="114" y1="130" x2="84" y2="159" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="158" y1="130" x2="188" y2="159" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="40" y="162" width="88" height="32" rx="6" fill="#ffffff" stroke="#db2777" stroke-width="1.5"/>
+  <text x="84" y="182" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11" font-weight="700" fill="#be185d">컴파일러</text>
+
+  <rect x="144" y="162" width="88" height="32" rx="6" fill="#ffffff" stroke="#db2777" stroke-width="1.5"/>
+  <text x="188" y="182" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11" font-weight="700" fill="#be185d">컴파일러</text>
+
+  <line x1="84" y1="194" x2="84" y2="218" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="188" y1="194" x2="188" y2="218" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <use href="#bin-win" x="40" y="222"/>
+  <use href="#bin-mac" x="144" y="222"/>
+
+  <line x1="84" y1="264" x2="84" y2="352" stroke="#be185d" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+  <line x1="188" y1="264" x2="188" y2="352" stroke="#be185d" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+
+  <!-- 1열 런타임 영역 -->
+  <rect x="32" y="328" width="208" height="86" rx="6" fill="#fce7f3" fill-opacity="0.55" stroke="#be185d" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="136" y="344" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#be185d">런타임 (실행 시점)</text>
+
+  <use href="#plat-win" x="40" y="356"/>
+  <use href="#plat-mac" x="144" y="356"/>
+
+  <!-- ==================== 2열: 인터프리터 언어 ==================== -->
+  <rect x="268" y="54" width="224" height="372" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="380" y="79" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" font-weight="700" fill="#be185d">인터프리터 언어</text>
+
+  <rect x="300" y="96" width="160" height="34" rx="6" fill="#ffffff" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="380" y="118" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" fill="#831843">소스 코드</text>
+
+  <line x1="358" y1="130" x2="328" y2="274" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="402" y1="130" x2="432" y2="274" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- 2열 런타임 영역 -->
+  <rect x="276" y="252" width="208" height="162" rx="6" fill="#fce7f3" fill-opacity="0.55" stroke="#be185d" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="380" y="268" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#be185d">런타임 (실행 시점)</text>
+
+  <use href="#interp-win" x="284" y="278"/>
+  <use href="#interp-mac" x="388" y="278"/>
+
+  <line x1="328" y1="326" x2="328" y2="352" stroke="#be185d" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <line x1="432" y1="326" x2="432" y2="352" stroke="#be185d" stroke-width="1.4" stroke-dasharray="3,2"/>
+
+  <use href="#plat-win" x="284" y="356"/>
+  <use href="#plat-mac" x="388" y="356"/>
+
+  <!-- ==================== 3열: 하이브리드 언어 (Java) ==================== -->
+  <rect x="512" y="54" width="224" height="372" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="624" y="79" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="14" font-weight="700" fill="#be185d">하이브리드 (Java)</text>
+
+  <rect x="544" y="96" width="160" height="34" rx="6" fill="#ffffff" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="624" y="118" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12.5" fill="#831843">소스 코드 (.java)</text>
+
+  <line x1="624" y1="130" x2="624" y2="150" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="544" y="153" width="160" height="30" rx="6" fill="#ffffff" stroke="#db2777" stroke-width="1.5"/>
+  <text x="624" y="172" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="700" fill="#be185d">컴파일러 (javac)</text>
+
+  <line x1="624" y1="183" x2="624" y2="199" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- 바이트코드 (.class) - 아랫면 공통 사다리꼴 돌기 -->
+  <path d="M533,202 H715 Q720,202 720,207 V230 Q720,235 715,235 H639 L634,244 H614 L609,235 H533 Q528,235 528,230 V207 Q528,202 533,202 Z" fill="#ffffff" stroke="#831843" stroke-width="1.8"/>
+  <text x="624" y="223" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#831843">바이트코드 (.class)</text>
+
+  <line x1="604" y1="246" x2="572" y2="274" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="644" y1="246" x2="676" y2="274" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- 3열 런타임 영역 -->
+  <rect x="520" y="252" width="208" height="162" rx="6" fill="#fce7f3" fill-opacity="0.55" stroke="#be185d" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="624" y="268" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10.5" font-weight="700" fill="#be185d">런타임 (실행 시점)</text>
+
+  <use href="#jvm-win" x="528" y="278"/>
+  <use href="#jvm-mac" x="632" y="278"/>
+
+  <line x1="572" y1="332" x2="572" y2="352" stroke="#be185d" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <line x1="676" y1="332" x2="676" y2="352" stroke="#be185d" stroke-width="1.4" stroke-dasharray="3,2"/>
+
+  <use href="#plat-win" x="528" y="356"/>
+  <use href="#plat-mac" x="632" y="356"/>
+
+  <!-- 하단 범례 (1줄 단순화) -->
+  <rect x="130" y="441" width="22" height="14" rx="3" fill="#fce7f3" fill-opacity="0.55" stroke="#be185d" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="159" y="452" text-anchor="start" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" fill="#4b5563">점선 박스: 런타임(실행 시점)</text>
+
+  <path d="M342,441 H348 L351,447 H357 L360,441 H366 V455 H342 Z" fill="#ffffff" stroke="#831843" stroke-width="1.3"/>
+  <text x="373" y="452" text-anchor="start" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" fill="#4b5563">공통 규격(.class)</text>
+
+  <path d="M490,441 H496 V447 H502 V441 H508 V455 H490 Z" fill="#ffffff" stroke="#831843" stroke-width="1.3"/>
+  <path d="M514,441 H519 A4,4 0 0,0 527,441 H532 V455 H514 Z" fill="#ffffff" stroke="#831843" stroke-width="1.3"/>
+  <text x="539" y="452" text-anchor="start" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="11.5" fill="#4b5563">플랫폼별 규격</text>
+</svg>

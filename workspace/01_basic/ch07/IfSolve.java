@@ -14,7 +14,78 @@ public class IfSolve {
 
 
         // 이곳에 코드를 작성하세요.
+        if(score > 100 || score < 0) System.out.println("올바르지 않은 점수입니다.");
+        else if(score >= 90) System.out.println("A");
+        else if(score >= 80) System.out.println("B");
+        else if(score >= 70) System.out.println("C");
+        else if(score >= 60) System.out.println("D");
+        else if(score >= 0) System.out.println("F");
 
+
+        // 서동현
+        if(score>=0 && score<101){
+            if (score>= 90){
+                System.out.println("A등급입니다.");
+            } else if (score>=80) {
+                System.out.println("B등급입니다.");
+            } else if (score>=70) {
+                System.out.println("C등급입니다.");
+            } else if (score>=60) {
+                System.out.println("D등급입니다.");
+            }else {
+                System.out.println("F입니다.");
+            }
+        }
+        else{
+            System.out.println("잘못된 입력값입니다.");
+        }
+
+        // 황정희
+        if(score > 100 || score < 0) {
+            System.out.println("올바르지 않은 점수입니다.");
+        }else if(score >= 90) {
+            System.out.println("A");
+        } else if(score >= 80) {
+            System.out.println("B");
+        } else if(score >= 70) {
+            System.out.println("C");
+        } else if(score >= 60) {
+            System.out.println("D");
+        } else if (score >= 0) {
+            System.out.println("F");
+        }
+
+        // 정아람
+        if (score < 0 || score > 100) {
+            System.out.println("올바르지 않은 점수입니다.");
+        } else if (score >= 90) {
+            System.out.println("A");
+        } else if (score >= 80) {
+            System.out.println("B");
+        } else if (score >= 70) {
+            System.out.println("C");
+        } else if (score >= 60) {
+            System.out.println("D");
+        } else {
+            System.out.println("F");
+        }
+
+        // 김민찬
+        if (score <= 100 && score >= 0) {
+            if (score >= 90) {
+                System.out.println("A");
+            } else if (score >= 80) {
+                System.out.println("B");
+            } else if (score >= 70) {
+                System.out.println("C");
+            } else if (score >= 60) {
+                System.out.println("D");
+            } else {
+                System.out.println("F");
+            }
+        } else {
+            System.out.println("올바르지 않은 점수입니다.");
+        }
     }
 }
 

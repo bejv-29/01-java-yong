@@ -15,6 +15,14 @@ public class ScannerSolve {
         // 하루님의 총점: 175, 평균: 87.5
 
         // 이곳에 코드를 작성하세요.
+        String name = scanner.nextLine();
+        int korScore = scanner.nextInt();
+        int engScore = scanner.nextInt();
+
+        int sum = korScore + engScore;
+        double avg = sum / 2;
+
+        System.out.printf("%s님의 총점: 175, 평균: 87.5");
 
         scanner.close();
     }

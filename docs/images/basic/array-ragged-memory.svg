@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 290" width="740" height="290" role="img" aria-label="가변 배열 Stack과 Heap 실제 메모리 참조 구조">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#db2777"/>
+    </marker>
+    <style>
+      text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="740" height="290" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="370" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">가변 배열 Stack / Heap 메모리 참조 구조</text>
+
+  <!-- Stack 영역 -->
+  <rect x="28" y="54" width="176" height="214" rx="8" fill="#fdf2f8" fill-opacity="0.45" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="116" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#be185d">Stack</text>
+  <text x="86" y="177" text-anchor="end" font-size="12" font-weight="700" fill="#111827">ragged</text>
+  <rect x="94" y="156" width="84" height="32" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="2"/>
+  <text x="136" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">0x10</text>
+
+  <!-- Heap 영역 -->
+  <rect x="234" y="54" width="478" height="214" rx="8" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="473" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">Heap</text>
+
+  <!-- 상위 참조 배열 0x10 (길이 3) -->
+  <text x="336" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">0x10</text>
+  <text x="284" y="141" text-anchor="end" font-size="11" fill="#6b7280">[0]</text>
+  <text x="284" y="177" text-anchor="end" font-size="11" fill="#6b7280">[1]</text>
+  <text x="284" y="213" text-anchor="end" font-size="11" fill="#6b7280">[2]</text>
+  <rect x="294" y="118" width="84" height="36" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <rect x="294" y="154" width="84" height="36" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <rect x="294" y="190" width="84" height="36" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <text x="336" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">0x20</text>
+  <text x="336" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">0x30</text>
+  <text x="336" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">0x40</text>
+
+  <!-- 0행 실제 배열 0x20 (길이 2) -->
+  <text x="508" y="88" font-size="11" font-weight="700" fill="#be185d">0x20</text>
+  <rect x="508" y="94" width="44" height="32" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <rect x="552" y="94" width="44" height="32" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <text x="530" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">0</text>
+  <text x="574" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">0</text>
+  <text x="530" y="139" text-anchor="middle" font-size="10" fill="#6b7280">[0]</text>
+  <text x="574" y="139" text-anchor="middle" font-size="10" fill="#6b7280">[1]</text>
+
+  <!-- 1행 실제 배열 0x30 (길이 4) -->
+  <text x="508" y="150" font-size="11" font-weight="700" fill="#be185d">0x30</text>
+  <rect x="508" y="156" width="44" height="32" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <rect x="552" y="156" width="44" height="32" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <rect x="596" y="156" width="44" height="32" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <rect x="640" y="156" width="44" height="32" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <text x="530" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">0</text>
+  <text x="574" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">0</text>
+  <text x="618" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">0</text>
+  <text x="662" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">0</text>
+  <text x="530" y="201" text-anchor="middle" font-size="10" fill="#6b7280">[0]</text>
+  <text x="574" y="201" text-anchor="middle" font-size="10" fill="#6b7280">[1]</text>
+  <text x="618" y="201" text-anchor="middle" font-size="10" fill="#6b7280">[2]</text>
+  <text x="662" y="201" text-anchor="middle" font-size="10" fill="#6b7280">[3]</text>
+
+  <!-- 2행 실제 배열 0x40 (길이 3) -->
+  <text x="508" y="212" font-size="11" font-weight="700" fill="#be185d">0x40</text>
+  <rect x="508" y="218" width="44" height="32" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <rect x="552" y="218" width="44" height="32" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <rect x="596" y="218" width="44" height="32" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+  <text x="530" y="239" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">0</text>
+  <text x="574" y="239" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">0</text>
+  <text x="618" y="239" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">0</text>
+  <text x="530" y="263" text-anchor="middle" font-size="10" fill="#6b7280">[0]</text>
+  <text x="574" y="263" text-anchor="middle" font-size="10" fill="#6b7280">[1]</text>
+  <text x="618" y="263" text-anchor="middle" font-size="10" fill="#6b7280">[2]</text>
+
+  <!-- 참조 화살표 -->
+  <line x1="178" y1="172" x2="290" y2="172" stroke="#db2777" stroke-width="2" marker-end="url(#arrow)"/>
+  <polyline points="378,136 462,136 462,110 504,110" fill="none" stroke="#db2777" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="378" y1="172" x2="504" y2="172" stroke="#db2777" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <polyline points="378,208 462,208 462,234 504,234" fill="none" stroke="#db2777" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>

@@ -2,7 +2,7 @@ package hw01;
 
 import java.util.Scanner;
 
-// [문제 3] 숫자 맞히기 게임
+// [문제 2] 숫자 맞히기 게임
 public class UpDownGameQuiz {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
